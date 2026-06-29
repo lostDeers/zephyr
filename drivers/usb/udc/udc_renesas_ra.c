@@ -233,6 +233,10 @@ static void udc_event_xfer_complete(const struct device *dev, struct udc_renesas
 			net_buf_add(buf, len);
 		}
 		udc_submit_ep_event(dev, buf, 0);
+
+		if (USB_EP_GET_IDX(ep) != 0 && !ep_cfg->stat.halted) {
+			udc_event_xfer_next(dev, ep);
+		}
 	}
 
 	return;
